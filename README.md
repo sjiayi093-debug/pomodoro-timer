@@ -46,13 +46,15 @@ python3 -m http.server 8000
 
 ```
 .
+├── index.html           # 站点首页（与 pomodoro.html 完全一致的副本）
 ├── pomodoro.html        # 主应用（单文件，全部 HTML/CSS/JS）
 ├── pomodoro-site/
 │   └── index.html       # 与 pomodoro.html 同步的站点副本
+├── .nojekyll            # 禁用 Jekyll，静态文件直接发布
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml   # GitHub Pages 自动部署工作流
-└── README.md
+└── README.md            # 仅作为仓库说明，不作为网站首页
 ```
 
 ## ⚙️ 部署说明

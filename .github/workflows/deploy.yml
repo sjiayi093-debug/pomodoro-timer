@@ -27,7 +27,7 @@ jobs:
       - name: Prepare site (build)
         run: |
           mkdir _site
-          cp pomodoro.html _site/index.html
+          cp index.html pomodoro.html _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
