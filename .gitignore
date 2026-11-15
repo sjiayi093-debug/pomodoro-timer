@@ -1,2 +1,29 @@
+# macOS
 .DS_Store
+
+# 构建产物 / 部署缓存
 _site/
+dist/
+build/
+.cache/
+
+# 依赖
+node_modules/
+
+# 环境变量与密钥（禁止上传）
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+secrets/
+
+# 日志与本地临时文件
+*.log
+npm-debug.log*
+*.tmp
+*.swp
+
+# 编辑器 / IDE
+.idea/
+.vscode/
