@@ -24,10 +24,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Prepare site (build)
+      - name: Prepare site
         run: |
           mkdir _site
-          cp index.html pomodoro.html _site/
+          cp index.html _site/index.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
