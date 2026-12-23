@@ -1464,6 +1464,21 @@
         renderDocumentTitle();
       }
 
+      /* 系统通知：第一次点开始时申请权限；不支持或被拒绝时只保留提示音 */
+      function askNotifyPermission() {
+        try {
+          if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+        } catch (error) { /* 忽略 */ }
+      }
+
+      function notify(message) {
+        try {
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification(t('appTitle'), { body: message, tag: 'pomodoro' });
+          }
+        } catch (error) { /* 部分手机浏览器不支持直接发通知 */ }
+      }
+
       function finishSession() {
         stopTicker();
         state.running = false;
@@ -1472,10 +1487,13 @@
           state.focusCount = incrementFocusCount();
           const nextMode = state.focusCount % FOCUSES_PER_CYCLE === 0 ? 'long' : 'short';
           switchMode(nextMode);
-          announce(t(nextMode === 'long' ? 'announce.focusDoneLong' : 'announce.focusDone'));
+          const doneKey = nextMode === 'long' ? 'announce.focusDoneLong' : 'announce.focusDone';
+          announce(t(doneKey));
+          notify(t(doneKey));
         } else {
           switchMode('focus');
           announce(t('announce.breakDone'));
+          notify(t('announce.breakDone'));
         }
 
         playChime();
@@ -1665,7 +1683,10 @@
           button.addEventListener('click', () => switchMode(button.dataset.modeButton));
         });
 
-        startButton.addEventListener('click', startTimer);
+        startButton.addEventListener('click', () => {
+          askNotifyPermission();
+          startTimer();
+        });
         pauseButton.addEventListener('click', pauseTimer);
         resetButton.addEventListener('click', resetTimer);
 

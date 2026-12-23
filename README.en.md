@@ -21,7 +21,7 @@ A simple, zero-dependency Pomodoro timer web app: open it in a browser and use i
 - Goal: a Pomodoro timer that works as soon as the page opens, with no app, account or backend.
 - A single `index.html` in plain HTML / CSS / JavaScript: no dependencies and no build.
 - Data is kept only in this browser's `localStorage`: no account needed, but it does not sync across devices and is lost if browser data is cleared.
-- Deliberately small: no task list, statistics or notifications; only focus / short break / long break, a progress ring, shortcuts, themes and Chinese/English.
+- Deliberately small: no task list or statistics; only focus / short break / long break, a progress ring, shortcuts, themes, Chinese/English, and system notifications added after testing.
 
 ## ✨ Features
 
@@ -71,7 +71,19 @@ python3 -m http.server 8000
 
 ## Results
 
-No user testing yet, so there is no user data or quotes.
+5 real users: a student who shops online often, an office worker who cooks, a person not used to digital products, an operations worker and a person with design and technical background. A small sample: it shows where problems are, not a statistical conclusion. This tested the version before notifications were added; no retest yet.
+
+| Measure | Result |
+| --- | --- |
+| Start and pause | 5 knew at once |
+| Change durations | alone 4, with a hint 1 |
+| Noticed when time was up | yes 2, not obvious 2, missed 1 |
+| Would use it to focus | yes 2, maybe 3 |
+| What is missing | system notification 3, statistics 1, nothing 1 |
+
+> "It was in English by default, so I looked for Chinese first." (translated)
+
+**Changed as a result:** a system notification when time is up (permission is asked on the first Start). The language already follows the browser and remembers a manual switch, so it was not changed.
 
 ## Failure cases
 
