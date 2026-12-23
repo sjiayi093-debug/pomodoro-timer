@@ -6,6 +6,12 @@
 
 **项目定位：** 零依赖前端工具型小应用，用于展示网页实现、交互细节与视觉一致；在作品集中作为「其他 / 前端能力」项目。
 
+## 用户和痛点
+
+**给谁（设计假设，未做访谈）：** 学习或办公时想专注一会儿的人。
+
+**痛点：** 只想计时，却常要装应用或注册账号。
+
 ![番茄钟界面](preview.png)
 
 **在线体验：** [打开番茄钟 →](https://sjiayi093-debug.github.io/pomodoro-timer/)
@@ -62,3 +68,18 @@ python3 -m http.server 8000
 - 纯静态站点，无构建步骤；workflow 把 `index.html` 复制到 `_site/` 后发布
 - 推送到 `main` 分支后，GitHub Actions 自动部署到 GitHub Pages
 - 仓库 Settings → Pages 中选择 **Source: GitHub Actions** 即可
+
+## 结果
+
+还没有做真人试用，所以没有用户数据和原话。
+
+## 失败案例
+
+1. **上线后首页显示的是项目说明，不是番茄钟。** 站点缺少根目录 `index.html`。补上首页并禁用 Jekyll。
+2. **同一份页面存了三个副本。** 改一处容易漏另外两处。清理后只保留一个 `index.html`。
+
+## 分工
+
+需求和取舍由作者决定；代码和文档有 AI（Claude Code 等）参与。
+
+**精简版 PRD 与思考笔记：** [docs/PRD.md](docs/PRD.md)
