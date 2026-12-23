@@ -11,7 +11,7 @@ A simple, zero-dependency Pomodoro timer web app: open it in a browser and use i
 | | |
 | --- | --- |
 | **Situation** | People who only want to time their focus often have to install an app or sign up (design assumption). |
-| **Task** | Build a Pomodoro timer that works on page load, with no account or backend. |
+| **Task** | Build a Pomodoro timer that works on page load, with no account or backend. The author decided requirements and trade-offs. |
 | **Action** | One file with three modes, progress ring, shortcuts, themes and two languages; added system notifications after 5-user testing. |
 | **Result** | All 5 could start and pause at once; only 2 clearly noticed time was up, so notifications were added; not yet retested. |
 
