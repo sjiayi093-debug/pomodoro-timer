@@ -43,12 +43,6 @@ python3 -m http.server 8000
 # 浏览器访问 http://localhost:8000/
 ```
 
-## 🌐 在线体验
-
-👉 [https://sjiayi093-debug.github.io/pomodoro-timer/](https://sjiayi093-debug.github.io/pomodoro-timer/)
-
-由 GitHub Actions 在推送到 `main` 分支时自动部署到 GitHub Pages。
-
 ## 📁 项目结构
 
 ```
